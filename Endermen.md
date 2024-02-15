@@ -21,14 +21,17 @@ Height curves are a data-driven way to determine which block an enderman will sp
   ]
 }
 ```
-## Fields
-* `block`: **Required** The block ID of the block the enderman will spawn with from this curve.
-* `dimensions`: An optional list of dimension IDs this height curve applies to.  If it is empty or not present, then the height curve applies to all dimensions.
-* `biome`: An optional list of biome IDs this height curve applies to.  If it is empty or not present, then the height curve applies to all biomes.
-* `canSeeSky`: An optional boolean specifying whether this height curve applies to enderman that spawn exposed to the sky (`true`) or enderman that spawn not exposed to the sky (`false`).  If it is not present, then it applies to enderman regardless of whether or not they spawne exposed to the sky.
-* `points`: **Required** A list of points in the height curve.
- * `yLevel`: The y-level of the point
- * `weight`: The weight at the given y-level.
+
+| Field | Type | Required | Description |
+| -- | -- | -- | -- |
+| `block` | String | Yes | The block ID of the block the enderman will spawn with from this curve. |
+| `dimensions` | List of Strings | No | An optional list of dimension IDs this height curve applies to.  If it is empty or not present, then the height curve applies to all dimensions. |
+| `biomes` | List of Strings | No | An optional list of biome IDs this height curve applies to.  If it is empty or not present, then the height curve applies to all biomes. |
+| `canSeeSky` | Boolean | No | An optional boolean specifying whether this height curve applies to enderman that spawn exposed to the sky (`true`) or enderman that spawn not exposed to the sky (`false`).  If it is not present, then it applies to enderman regardless of whether or not they spawne exposed to the sky. |
+| `points` | List of records | Yes | A list of points in the height curve. |
+| `yLevel` | Int | Yes | The y-level of the point. |
+| `weight` | Double | Yes | The weight at the given y-level. |
+
 If an enderman spawns at a y-level specified by a point in the height curve, then the weight for it spawning with the given block is equal to the weight specified in the height curve.  If an enderman spawns at a y-level between two weights in the height curve, then it will interpolate the weight linearly between the two points.  If an enderman spawns at a y-level below the lowest y-level in the curve or above the highest y-level of the curve, then the height curve will give a weight of zero.
 
 For example: here's the height curve for diamond ore:
