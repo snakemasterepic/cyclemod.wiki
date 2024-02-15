@@ -42,7 +42,7 @@ Sniffers can assist in archaeology by sniffing for more artifacts in the ground 
 | `structure` | String | Yes | The resource name of the structure to assign loot tables to |
 | `lootTables` | List of records | Yes | The loot tables and their weights |
 | `name` | String | Yes | The resource name of the loot table to select |
-| `weight` | int | Yes | The weight of selecting that loot table |
+| `weight` | Int | Yes | The weight of selecting that loot table |
 
 For example, here's the end city SnifferLoot:
 ```
